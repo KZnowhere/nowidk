@@ -1,0 +1,48 @@
+{
+  "name": "nowidk",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "node scripts/preview.mjs",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint .",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "postbuild": "node scripts/offline.mjs",
+    "posters": "node scripts/posters.mjs",
+    "format:check": "prettier --check src scripts tests e2e *.ts *.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.1",
+    "@fontsource-variable/noto-sans-thai": "6.0.0",
+    "@fontsource-variable/space-grotesk": "6.0.1",
+    "@fontsource/ibm-plex-mono": "6.0.1",
+    "@react-three/fiber": "9.8.2",
+    "framer-motion": "15.0.3",
+    "lucide-react": "1.96.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
+    "@webgpu/types": "0.1.74",
+    "esbuild": "0.28.2",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "prettier": "3.10.3",
+    "serve-handler": "6.1.8",
+    "tsx": "4.23.18",
+    "typescript": "5.9.3"
+  }
+}
