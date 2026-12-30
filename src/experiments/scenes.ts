@@ -28,8 +28,11 @@ export const scenes: Record<Slug, SceneFactory> = {
   "pendulum-choir": pendulums,
 };
 
-// Dense paths and additive blending can stall software GPUs. Prefer a CPU-backed 2D canvas here.
+// Dense paths and frame readback during recording can stall software GPUs.
+// Hint only the 2D source canvas. Let the capture surface use the default compositor.
 export const canvasOptions: Partial<Record<Slug, CanvasRenderingContext2DSettings>> = {
+  "gravity-well": { willReadFrequently: true },
+  "star-tunnel": { willReadFrequently: true },
   "spiral-garden": { willReadFrequently: true },
   "coral-bloom": { willReadFrequently: true },
   "wave-terrain": { willReadFrequently: true },
