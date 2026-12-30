@@ -14,13 +14,13 @@ import {
 import dynamic from "next/dynamic";
 import type { Experiment, Settings } from "@/lib/catalog";
 import { neutralPointer, type Frame, type PointerState } from "@/experiments/types";
-import { scenes } from "@/experiments/scenes";
+import { scenes, canvasOptions } from "@/experiments/scenes";
 import type { startChrome } from "@/experiments/chrome-gpu";
 
 const OrbitGL = dynamic(() => import("@/experiments/orbit-gl"), { ssr: false });
 type Backend = "webgl" | "webgpu" | "2d";
 type Drawing = { item: Experiment; settings: Settings; playing: boolean; pointer: PointerState };
-export type Capture = () => Promise<Blob>;
+export type Capture = () => HTMLCanvasElement;
 type CaptureRef = RefObject<Capture | null>;
 
 function webglAvailable() {
@@ -32,7 +32,7 @@ function webglAvailable() {
     return false;
   }
 }
-function png(canvas: HTMLCanvasElement) {
+export function png(canvas: HTMLCanvasElement) {
   return new Promise<Blob>((resolve, reject) => {
     const image = document.createElement("canvas");
     image.width = canvas.width;
@@ -126,7 +126,7 @@ function FlatCanvas({
         }
         painter = renderer.render;
       } else {
-        const ctx = canvas.getContext("2d")!;
+        const ctx = canvas.getContext("2d", canvasOptions[live.current.item.slug])!;
         const scene = scenes[live.current.item.slug]();
         painter = (frame) => {
           ctx.clearRect(0, 0, frame.width, frame.height);
@@ -139,7 +139,7 @@ function FlatCanvas({
         captureRef.current = () => {
           // WebGPU presents and discards its swap texture at the end of a task.
           if (renderer && lastFrame) renderer.render(lastFrame);
-          return png(canvas);
+          return canvas;
         };
       schedule();
     }
@@ -226,7 +226,7 @@ export default function Stage({
   }, [item.slug]);
   useEffect(() => {
     if (backend !== "webgl" || !captureRef) return;
-    captureRef.current = () => png(container.current!.querySelector("canvas")!);
+    captureRef.current = () => container.current!.querySelector("canvas")!;
     return () => {
       captureRef.current = null;
     };

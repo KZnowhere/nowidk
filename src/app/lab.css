@@ -558,3 +558,94 @@
     padding-top: 15px;
   }
 }
+
+.transport .recording {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 100px;
+  background: #4b1d24;
+  color: #ffc9ce;
+  width: 122px;
+  font: 13px var(--mono);
+}
+.recording svg {
+  color: #ff6978;
+}
+.clip-dialog video {
+  display: block;
+  width: 100%;
+  max-height: 46dvh;
+  background: #07080b;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+.clip-dialog {
+  width: min(640px, 92vw);
+  max-width: none;
+}
+.clip-dialog .primary {
+  width: 100%;
+  justify-content: center;
+}
+
+.parameter-actions {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 9px;
+}
+.presets-button {
+  background: none;
+}
+.preset-dialog {
+  width: min(470px, 92vw);
+}
+.preset-dialog form {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.preset-dialog input {
+  margin: 0;
+  height: 45px;
+  min-width: 0;
+  font-size: 16px;
+  padding: 0 13px;
+}
+.preset-dialog .primary {
+  height: 44px;
+  font-size: 14px;
+  padding: 0 18px;
+  border-radius: 10px;
+}
+.preset-row {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  gap: 12px;
+  min-height: 68px;
+}
+.preset-row button {
+  font-size: 14px;
+  min-height: 44px;
+}
+.preset-row .remove-preset {
+  width: 40px;
+  color: var(--muted);
+}
+.preset-row .danger,
+.remove-preset:hover {
+  color: #ff918c;
+}
+.confirm-name {
+  font-size: 14px;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .preset-dialog .about-body,
+  .clip-dialog .about-body {
+    padding: 22px;
+  }
+}

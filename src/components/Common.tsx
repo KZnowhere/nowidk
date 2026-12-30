@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Bookmark, Check, ChevronDown, Dices, Globe, X, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { experiments, type Experiment } from "@/lib/catalog";
-import { useLanguage, useSaved, useSessionOnly, write } from "@/lib/preferences";
+import { useLanguage, usePresets, useSaved, useSessionOnly, write } from "@/lib/preferences";
 
 export function ClientSetup() {
   const { lang, t } = useLanguage();
@@ -153,7 +153,7 @@ export function Save({ item, extra = "" }: { item: Experiment; extra?: string })
 export function Header({ saved }: { saved: boolean }) {
   const { t } = useLanguage();
   const about = useRef<HTMLDialogElement>(null);
-  const count = useSaved().length;
+  const count = useSaved().length + usePresets().length;
   return (
     <header className="site-head">
       <div className="wrap header-inner">
@@ -165,6 +165,9 @@ export function Header({ saved }: { saved: boolean }) {
           <Link href="/saved/" aria-current={saved ? "page" : undefined}>
             {t("Saved", "บันทึกไว้")}
             {count > 0 && <span className="count">{count}</span>}
+          </Link>
+          <Link href={saved && count ? "/show/?from=saved" : "/show/"}>
+            {t("Slideshow", "เล่นต่อเนื่อง")}
           </Link>
           <button onClick={() => about.current?.showModal()}>{t("About", "เกี่ยวกับ")}</button>
         </nav>

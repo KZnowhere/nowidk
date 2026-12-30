@@ -187,6 +187,55 @@ export const experiments = [
     ],
     palette: ["#fc9167", "#8beacb", "#adc0ff"],
   },
+
+  {
+    slug: "prism-shift",
+    title: "Prism Shift",
+    category: "interactive",
+    description: label(
+      "Aim a beam through a glass prism. Tilt the glass to split the colors or trap a ray inside.",
+      "เล็งลำแสงผ่านปริซึมแล้วเอียงกระจกเพื่อแยกสีหรือดูแสงสะท้อนภายใน",
+    ),
+    gesture: label("Drag to aim the beam", "ลากเพื่อเล็งแสง"),
+    controls: [
+      speed,
+      slider("tilt", "Tilt (°)", "มุมเอียง (°)", -30, 30, 1, 0),
+      slider("dispersion", "Dispersion", "การกระจายสี", 0, 0.28, 0.01, 0.17),
+    ],
+    palette: ["#b5d4ff", "#71ffd9", "#ffa1ce"],
+  },
+  {
+    slug: "coral-bloom",
+    title: "Coral Bloom",
+    category: "simulation",
+    description: label(
+      "Paint fresh seeds in a growing pattern. Change how quickly the two fields react and spread.",
+      "แตะเพื่อเติมจุดกำเนิดลวดลาย ปรับอัตราการเติมและการสลายเพื่อดูการเปลี่ยนแปลง",
+    ),
+    gesture: label("Drag to seed the pattern", "ลากเพื่อสร้างลาย"),
+    controls: [
+      speed,
+      slider("feed", "Feed", "อัตราการเติม", 0.018, 0.068, 0.001, 0.037),
+      slider("loss", "Removal", "อัตราการสลาย", 0.048, 0.069, 0.001, 0.06),
+    ],
+    palette: ["#ff5f65", "#2ef1b9", "#7b84ff"],
+  },
+  {
+    slug: "pendulum-choir",
+    title: "Pendulum Choir",
+    category: "simulation",
+    description: label(
+      "Swing a row of pendulums at different rates. Scrub through time to find the moment they align.",
+      "ดูแถวลูกตุ้มที่แกว่งด้วยความถี่ต่างกัน ลากเพื่อเลื่อนเวลาไปหาจุดที่ลูกตุ้มกลับมาเรียงตัว",
+    ),
+    gesture: label("Drag to shift time and angle", "ลากเพื่อเลื่อนเวลาและมุมมอง"),
+    controls: [
+      speed,
+      slider("count", "Pendulums", "จำนวนลูกตุ้ม", 6, 32, 1, 18),
+      slider("amplitude", "Swing (°)", "มุมแกว่ง (°)", 5, 65, 1, 33),
+    ],
+    palette: ["#ffab57", "#a4a4ff", "#5be8e4"],
+  },
 ] as const satisfies readonly Entry[];
 
 export type Slug = (typeof experiments)[number]["slug"];

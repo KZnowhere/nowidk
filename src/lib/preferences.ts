@@ -1,6 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { parsePresets } from "./presets";
+import { useMemo, useSyncExternalStore } from "react";
 import { experiments, type Language } from "./catalog";
 
 const change = "nowidk:store";
@@ -42,14 +43,13 @@ export function parse(data: string | null): unknown {
 export function readSettings(slug: string) {
   return parse(read("lab:" + slug));
 }
-function useValue(key: string) {
-  return parse(
-    useSyncExternalStore(
-      listen,
-      () => read(key),
-      () => null,
-    ),
+export function useValue(key: string) {
+  const raw = useSyncExternalStore(
+    listen,
+    () => read(key),
+    () => null,
   );
+  return useMemo(() => parse(raw), [raw]);
 }
 export function useLanguage() {
   const lang: Language = useValue("lang") === "th" ? "th" : "en";
@@ -91,4 +91,12 @@ export function useMotionPreference() {
     () => window.matchMedia(media).matches,
     () => false,
   );
+}
+
+export function readPresets() {
+  return parsePresets(parse(read("presets")));
+}
+export function usePresets() {
+  const data = useValue("presets");
+  return useMemo(() => parsePresets(data), [data]);
 }

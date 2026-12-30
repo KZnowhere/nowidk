@@ -1129,3 +1129,144 @@ dialog::backdrop {
   place-items: center;
   padding: 6px;
 }
+
+.preset-shelf {
+  border-block: 1px solid var(--line);
+  padding: 22px 0 25px;
+  margin: 0 0 30px;
+}
+.shelf-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.shelf-header h2,
+.bookmarks-title {
+  font-size: 22px;
+  margin-right: auto;
+}
+.bookmarks-title {
+  margin-bottom: 18px;
+}
+.shelf-header button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #c4c6ca;
+  min-height: 42px;
+  font-size: 14px;
+}
+.shelf-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.shelf-list .preset-link {
+  padding: 14px 18px;
+  background: var(--panel);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.shelf-list .preset-link:hover {
+  background: #1b1c20;
+}
+.preset-link {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 13px;
+  min-width: 0;
+  text-align: left;
+}
+.preset-link:hover,
+.shelf-header button:hover {
+  color: var(--accent);
+}
+.swatch {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 50%;
+}
+.preset-name {
+  min-width: 0;
+  flex: 1;
+}
+.preset-name strong,
+.preset-name small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.preset-name strong {
+  font-weight: 550;
+}
+.preset-name small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.preset-note,
+.preset-shelf p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 9px 0 0;
+  overflow-wrap: anywhere;
+}
+.preset-note {
+  font-size: 13px;
+  margin: 13px 0;
+  color: var(--accent);
+}
+.preset-note:empty {
+  margin: 0;
+}
+.preset-dialog .preset-note:empty {
+  margin-bottom: 20px;
+}
+@media (max-width: 380px) {
+  .shelf-header {
+    gap: 10px;
+  }
+  .shelf-header button {
+    gap: 4px;
+    font-size: 13px;
+  }
+  .shelf-header h2 {
+    font-size: 20px;
+  }
+}
+@media (min-width: 701px) and (max-width: 930px) {
+  .header-inner nav {
+    gap: 16px;
+    margin-left: 23px;
+  }
+  .header-inner .tools {
+    gap: 10px;
+  }
+  .header-inner .surprise span,
+  .header-inner .vert {
+    display: none;
+  }
+  .header-inner .surprise {
+    width: 39px;
+    justify-content: center;
+    padding: 0;
+  }
+}
+@media (max-width: 440px) {
+  .header-inner nav {
+    justify-content: space-between;
+    gap: 7px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 355px) {
+  .header-inner nav {
+    font-size: 12px;
+  }
+  .header-inner nav .count {
+    display: none;
+  }
+}

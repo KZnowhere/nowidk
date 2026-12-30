@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -33,19 +34,20 @@ import {
 import { notes } from "@/lib/notes";
 import { readSettings, useLanguage, useMounted, useMotionPreference, write } from "@/lib/preferences";
 import { LanguageMenu, Logo, Save } from "./Common";
-import Stage, { type Capture } from "./Stage";
+import { PresetMenu } from "./Presets";
+import ClipRecorder from "./ClipRecorder";
+import Stage, { png, type Capture } from "./Stage";
 
 export default function Lab({ item }: { item: Experiment }) {
   const mounted = useMounted();
+  const placeholder = (
+    <main className="loading">
+      <h1>{item.title}</h1>
+    </main>
+  );
   return (
     <MotionConfig reducedMotion="user">
-      {mounted ? (
-        <Player item={item} />
-      ) : (
-        <main className="loading">
-          <h1>{item.title}</h1>
-        </main>
-      )}
+      <Suspense fallback={placeholder}>{mounted ? <Player item={item} /> : placeholder}</Suspense>
     </MotionConfig>
   );
 }
@@ -55,8 +57,10 @@ function Player({ item }: { item: Experiment }) {
   const next =
     experiments[(experiments.findIndex((e) => e.slug === item.slug) + 1) % experiments.length];
   const reduced = useMotionPreference();
+  // During client navigation the next route is known before location.search changes.
+  const search = useSearchParams();
   const [settings, setSettings] = useState<Settings>(
-    () => readLink(item, location.search) ?? sanitize(item, readSettings(item.slug)),
+    () => readLink(item, search.toString()) ?? sanitize(item, readSettings(item.slug)),
   );
   const [manual, setManual] = useState<boolean | null>(null);
   const paused = manual ?? reduced;
@@ -104,7 +108,7 @@ function Player({ item }: { item: Experiment }) {
   async function download() {
     try {
       if (!exportFrame.current) return;
-      const blob = await exportFrame.current();
+      const blob = await png(exportFrame.current());
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
       link.download = "nowidk-" + item.slug + ".png";
@@ -127,7 +131,7 @@ function Player({ item }: { item: Experiment }) {
         event.ctrlKey ||
         event.altKey ||
         event.metaKey ||
-        fallback.current?.open
+        document.querySelector("dialog[open]")
       )
         return;
       if (event.key === "Escape") {
@@ -202,6 +206,7 @@ function Player({ item }: { item: Experiment }) {
             >
               <RotateCcw size={18} />
             </button>
+            <ClipRecorder source={exportFrame} slug={item.slug} ready={ready} />
             <span className="vert" />
             <button
               title={focusLabel + " (F)"}
@@ -288,10 +293,13 @@ function Player({ item }: { item: Experiment }) {
                 </button>
               ))}
             </div>
-            <button className="randomize" onClick={shuffle}>
-              <Shuffle size={16} />
-              {t("Randomize", "สุ่มค่า")}
-            </button>
+            <div className="parameter-actions">
+              <button className="randomize" onClick={shuffle}>
+                <Shuffle size={16} />
+                {t("Randomize", "สุ่มค่า")}
+              </button>
+              <PresetMenu item={item} settings={settings} apply={update} />
+            </div>
           </section>
           <Link className="next-experiment" href={"/lab/" + next.slug + "/"}>
             <span>

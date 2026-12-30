@@ -26,7 +26,15 @@ import {
   type Category,
   type Experiment,
 } from "@/lib/catalog";
-import { useLanguage, useSaved, useView, write, useMotionPreference } from "@/lib/preferences";
+import { PresetShelf } from "./Presets";
+import {
+  useLanguage,
+  useSaved,
+  usePresets,
+  useView,
+  write,
+  useMotionPreference,
+} from "@/lib/preferences";
 import { Header, Save } from "./Common";
 import Stage from "./Stage";
 
@@ -146,6 +154,7 @@ function Gallery({ saved }: { saved: boolean }) {
   const search = useRef<HTMLInputElement>(null);
   const view = useView();
   const bookmarks = useSaved();
+  const presets = usePresets();
   const items = filterCatalog(filter, query, saved ? bookmarks : undefined);
   const empty = saved && !bookmarks.length;
   return (
@@ -153,8 +162,12 @@ function Gallery({ saved }: { saved: boolean }) {
       {saved && (
         <h1>
           {t("Saved", "บันทึกไว้")}
-          <span>{bookmarks.length}</span>
+          <span>{bookmarks.length + presets.length}</span>
         </h1>
+      )}
+      {saved && <PresetShelf presets={presets} />}
+      {saved && !!presets.length && !empty && (
+        <h2 className="bookmarks-title">{t("Bookmarks", "บุ๊กมาร์ก")}</h2>
       )}
       {!empty && (
         <div className="toolbar">
@@ -212,7 +225,7 @@ function Gallery({ saved }: { saved: boolean }) {
           <Card key={item.slug} item={item} />
         ))}
       </div>
-      {!items.length && (
+      {!items.length && !(empty && presets.length) && (
         <div className="empty" role="status">
           {empty ? (
             <>

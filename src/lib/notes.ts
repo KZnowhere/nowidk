@@ -1,6 +1,19 @@
 import { label, type Copy, type Slug } from "./catalog";
 
 export const notes: Record<Slug, Copy> = {
+  "prism-shift": label(
+    "Each color follows a ray through the triangle. The bend at each surface depends on the angle and refractive index. Set dispersion to zero for a single beam, then slowly increase it.",
+    "เส้นแสงแต่ละสีเปลี่ยนทิศเมื่อผ่านผิวปริซึมตามมุมตกกระทบและดัชนีหักเห ลองตั้งการกระจายสีเป็นศูนย์เพื่อรวมแสงเป็นเส้นเดียวแล้วค่อย ๆ เพิ่มค่า",
+  ),
+  "coral-bloom": label(
+    "The Gray–Scott model updates two fields on a grid. Draw on the pattern, then try feed 0.03 and removal 0.062. If the pattern fades, add fresh seeds or restart.",
+    "แบบจำลองเกรย์–สกอตต์คำนวณค่าสองชุดบนตาราง ลองตั้งอัตราการเติม 0.03 และอัตราการสลาย 0.062 ถ้าลายหายไปให้ลากเพื่อเติมจุดใหม่หรือกดเริ่มภาพใหม่",
+  ),
+  "pendulum-choir": label(
+    "Each oscillator completes one more cycle per simulated minute than its neighbor. Drag horizontally to change the time offset. Vertical movement changes the viewing angle.",
+    "ลูกตุ้มแต่ละลูกแกว่งมากกว่าลูกข้างกันหนึ่งรอบต่อนาทีจำลอง ลากแนวนอนเพื่อเลื่อนเวลา หรือลากแนวตั้งเพื่อปรับมุมมอง",
+  ),
+
   "gravity-well": label(
     "Each grain follows a circular orbit viewed at an angle. Its angular speed falls as the orbital radius grows. Shorten the trails and increase gravity to compare the inner and outer paths.",
     "ฝุ่นเคลื่อนที่เป็นวงกลมที่มองจากมุมเอียง ยิ่งอยู่ไกลจุดศูนย์กลาง ความเร็วเชิงมุมยิ่งต่ำ ลองลดความยาวหางแล้วเพิ่มแรงดึงดูดเพื่อเปรียบเทียบวงในกับวงนอก",
